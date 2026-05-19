@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Gas Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+<div class="dashboard">
+
+    <h2 class="neon">AI Gas Monitoring Dashboard</h2>
+
+    
+    <div class="sensor-grid">
+
+        <div class="sensor-card">
+            <h3>CO₂</h3>
+            <div class="sensor-value"><span id="co2">--</span> ppm</div>
+            <button onclick="loadGraph('co2'); loadPrediction('co2')">View Graph</button>
+        </div>
+
+        <div class="sensor-card">
+            <h3>NH₄</h3>
+            <div class="sensor-value"><span id="nh4">--</span> ppm</div>
+            <button onclick="loadGraph('nh4'); loadPrediction('nh4')">View Graph</button>
+        </div>
+
+        <div class="sensor-card">
+            <h3>Alcohol</h3>
+            <div class="sensor-value"><span id="alcohol">--</span> ppm</div>
+            <button onclick="loadGraph('alcohol'); loadPrediction('alcohol')">View Graph</button>
+        </div>
+
+        <div class="sensor-card">
+            <h3>Acetone</h3>
+            <div class="sensor-value"><span id="acetone">--</span> ppm</div>
+            <button onclick="loadGraph('acetone'); loadPrediction('acetone')">View Graph</button>
+        </div>
+
+        <div class="sensor-card">
+            <h3>CO</h3>
+            <div class="sensor-value"><span id="co">--</span> ppm</div>
+            <button onclick="loadGraph('co'); loadPrediction('co')">View Graph</button>
+        </div>
+
+        <div class="sensor-card">
+            <h3>LPG</h3>
+            <div class="sensor-value"><span id="lpg">--</span> ppm</div>
+            <button onclick="loadGraph('lpg'); loadPrediction('lpg')">View Graph</button>
+        </div>
+
+        <div class="sensor-card">
+            <h3>Temperature</h3>
+            <div class="sensor-value"><span id="temperature">--</span> °C</div>
+            <button onclick="loadGraph('temperature'); loadPrediction('temperature')">
+                View Graph
+            </button>
+        </div>
+
+    </div>
+
+    <div class="graph-box">
+        <h3 class="neon">Sensor Graph (Last 10 Values)</h3>
+        <canvas id="graph" height="120"></canvas>
+        <p id="prediction" style="margin-top:20px; font-size:1.2rem;"></p>
+
+        <br>
+        <button onclick="window.print()">Download PDF</button>
+    </div>
+
+</div>
+
+
+<script src="/static/js/main.js"></script>
+
+</body>
+</html>

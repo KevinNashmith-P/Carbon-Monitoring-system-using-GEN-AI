@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sensor Graph</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/main.js" defer></script>
+</head>
+<body>
+
+<header>LAST 10 VALUES GRAPH</header>
+
+<div class="container">
+    <div class="card" onclick="loadGraph('co2')">CO₂</div>
+    <div class="card" onclick="loadGraph('nh4')">NH₄</div>
+    <div class="card" onclick="loadGraph('alcohol')">Alcohol</div>
+    <div class="card" onclick="loadGraph('acetone')">Acetone</div>
+    <div class="card" onclick="loadGraph('co')">CO</div>
+    <div class="card" onclick="loadGraph('lpg')">LPG</div>
+    <div class="card" onclick="loadGraph('temperature')">Temp</div>
+</div>
+
+<canvas id="chart"></canvas>
+
+<center>
+    <a href="/download-pdf">
+        <button class="enter-btn">Download PDF</button>
+    </a>
+</center>
+
+</body>
+</html>

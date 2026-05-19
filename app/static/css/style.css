@@ -1,0 +1,171 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #050d1f, #000000 70%);
+    color: #e0f2ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+.neon {
+    text-shadow:
+        0 0 5px #00eaff,
+        0 0 10px #00eaff,
+        0 0 20px #0077ff,
+        0 0 40px #0077ff;
+}
+
+
+.home-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-card {
+    background: rgba(10, 20, 50, 0.6);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(0, 234, 255, 0.4);
+    border-radius: 20px;
+    padding: 60px 80px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 200, 255, 0.4);
+}
+
+.home-card h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.home-card p {
+    font-size: 1.3rem;
+    color: #9adfff;
+}
+
+.home-card a {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #00eaff, #0050ff);
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.8);
+    transition: 0.3s;
+}
+
+.home-card a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0, 234, 255, 1);
+}
+
+
+.dashboard {
+    padding: 40px;
+}
+
+.dashboard h2 {
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+}
+
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.sensor-card {
+    background: rgba(15, 30, 60, 0.55);
+    border-radius: 18px;
+    padding: 25px;
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    box-shadow: inset 0 0 20px rgba(0, 200, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.sensor-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(0,234,255,0.15), transparent);
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.sensor-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.sensor-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+
+.danger {
+    border-color: red !important;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.9);
+    animation: dangerPulse 1s infinite alternate;
+}
+
+@keyframes dangerPulse {
+    from { box-shadow: 0 0 15px red; }
+    to { box-shadow: 0 0 40px red; }
+}
+
+
+.graph-box {
+    margin-top: 40px;
+    background: rgba(5, 15, 40, 0.6);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 234, 255, 0.3);
+}
+
+
+button {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #ff0033, #ff3300);
+    border: none;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+}
+
+button:hover {
+    box-shadow: 0 0 35px rgba(255, 0, 0, 1);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://i.imgur.com/8wYQZQZ.png");
+    opacity: 0.05;
+    pointer-events: none;
+    animation: smoke 60s linear infinite;
+}
+
+@keyframes smoke {
+    from { background-position: 0 0; }
+    to { background-position: 2000px 0; }
+}
